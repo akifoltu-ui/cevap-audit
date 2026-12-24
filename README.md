@@ -78,6 +78,12 @@ Commercial use: buy a licence at **https://github.com/sponsors/akifoltu-ui**. It
 licence starts with the payment and your GitHub Sponsors receipt is your proof of licence (terms in
 COMMERCIAL-LICENSE.md).
 
+Free evaluation: a company may run the package on its own systems and data for 7 days before buying,
+once, with no sign-up (terms in COMMERCIAL-LICENSE.md).
+
+Defects: report them as an issue with a receipt that shows them (a short non-confidential example is
+enough); COMMERCIAL-LICENSE.md says how they are fixed or refunded.
+
 | Tier | Price | Rights |
 |---|---|---|
 | Pro Commercial | USD 79, one-time | one company, up to 5 users, perpetual for engine 1.6.x |
@@ -91,3 +97,7 @@ COMMERCIAL-LICENSE.md).
 Yapay zekâ cevabını kaynağına karşı tam kesirli aritmetikle denetler ve her hükmü makbuza mühürler;
 ayrı yazılmış denetçi her hükmü makbuzdaki metinlerden yeniden kurar. Model çağrısı ve ağ yok.
 Komutlar ve API yukarıda. Ticari lisans GitHub Sponsors'tan anında alınır; makbuz lisansın kendisidir.
+Şirketler satın almadan önce paketi kendi sistemlerinde ve kendi verisiyle 7 gün ücretsiz
+deneyebilir (bir kez, kayıt yok; koşullar COMMERCIAL-LICENSE.md'de).
+Kusurlar depoda issue olarak, kusuru gösteren bir makbuzla bildirilir (gizli olmayan kısa bir örnek
+yeter); düzeltme ya da iade kuralı COMMERCIAL-LICENSE.md'de.

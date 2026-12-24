@@ -2,8 +2,17 @@
 
 Copyright (c) 2026 Mehmet Akif Oltulu. All rights reserved.
 
-Without a commercial licence this software may be used only under the PolyForm Noncommercial
-License 1.0.0 (see LICENSE). This document grants commercial rights to the holders of the tiers below.
+Without a commercial licence this software may be used only under the PolyForm Noncommercial License
+1.0.0 (see LICENSE) or for the free evaluation below. This document grants that evaluation to any
+company or self-employed person, and commercial rights to the holders of the tiers below.
+
+## Free evaluation: 7 days
+
+Any company or self-employed person may install and run the software on its own systems and with its
+own data, to evaluate whether it suits its work, for 7 consecutive calendar days counted from the
+first day it is installed or run, once. No sign-up, e-mail or key is needed. The evaluation does not
+cover production use, work delivered to clients, or embedding in products or services. To keep using
+the software after day 7, sponsor one of the tiers below.
 
 ## How to obtain it
 
@@ -39,17 +48,35 @@ under tiers 2 and 3. All intellectual property rights remain with the licensor.
 
 A normalised quotation occurs in the normalised source; the source holds a number of the same value
 and unit with the stem of the answer's context word within 60 code points of it; identifiers have a
-valid form; traces of common random-number generators; linear entailment of a claimed value. It does
-not certify the meaning of sentences.
+valid form; traces of common random-number generators; linear entailment of a claimed value. The
+certification covers exactly these forms: quotations in double quotation marks (" ", “ ”, „ “, « »),
+numbers written in digits, and DOI, arXiv, ISBN and URL identifiers. It does not certify the meaning
+of sentences.
+
+## Defects and remedy
+
+A defect is a receipt whose verdict does not follow the rules under "What the software certifies".
+Report it as an issue at https://github.com/akifoltu-ui/cevap-audit/issues, with a receipt that
+shows it; a short example made of non-confidential text is enough. The licensor fixes reproducible
+defects in a new release. If a reproducible defect is not fixed within 30 days of the report, the
+licensee may ask for a refund of the fee paid for the affected tier (for tier 2, the fee of the
+month of the report; for tier 3, the part of the fee for the months left), and the licensor refunds
+it. This is the licensee's only remedy for defects.
 
 ## Warranty and liability
 
 The software is provided "as is", without warranty of any kind. The licensor's total liability is
-limited to the licence fees paid by the licensee in the 12 months before the claim.
+limited to the licence fees paid by the licensee in the 12 months before the claim. This limit does
+not apply where the law does not allow it, such as liability for intent or gross negligence.
+
+## Governing law
+
+These terms are governed by the laws of the Republic of Türkiye.
 
 ## End
 
 The licence ends when its terms are breached; for tier 2, when the monthly sponsorship ends; for
 tier 3, 12 months after the payment. Tier 1 does not end for the releases it covers.
+The free evaluation ends after its 7th day.
 
 Method note and reference package: doi:10.5281/zenodo.25607911
