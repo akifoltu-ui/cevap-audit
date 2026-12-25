@@ -1,0 +1,72 @@
+{
+ "govde": {
+  "arac": "motor_hal_v1.6.1",
+  "tanim": "ONKAYIT_HALUSINASYON_v1 bolum 3",
+  "tarih": "2026-12-24",
+  "bicim": "en",
+  "girdi": {
+   "cevap_karakter": 94,
+   "kaynak_karakter": 42,
+   "cevap_sha256": "5644e500cf9432d1bcba85b236491279fa57e77ff3203610d307bab453f000bc",
+   "kaynak_sha256": "431578d825bd4c9f681b2daaabd90e920056c62842433f4fa80dd0992eab0714"
+  },
+  "alinti": [
+   {
+    "konum": [
+     16,
+     58
+    ],
+    "metin": "revenue grew sharply in the last quarter",
+    "kelime": 7,
+    "hukum": "ALINTI_YOK",
+    "kaynak_konum": null,
+    "en_yakin": {
+     "metin": "board noted in its letter that revenue",
+     "uzaklik": 33
+    }
+   }
+  ],
+  "sayi": [
+   {
+    "metin": "4217",
+    "deger": "4217",
+    "birim": "",
+    "hane": 0,
+    "konum": [
+     82,
+     86
+    ],
+    "hukum": "SAYI_DAYANAKSIZ",
+    "dayanak": null,
+    "p": null
+   }
+  ],
+  "kaynak_sayi_adedi": 0,
+  "kaynak_tekil_deger": 0,
+  "kimlik": [],
+  "yer_tutucu": {
+   "sayi_adedi": 0,
+   "farkli": 0,
+   "bulgular": [],
+   "hukum": "YER_TUTUCU_YOK"
+  },
+  "denetlenmeyen": [],
+  "ozet": {
+   "alinti": {
+    "ALINTI_YOK": 1
+   },
+   "sayi": {
+    "SAYI_DAYANAKSIZ": 1
+   },
+   "kimlik": {},
+   "yer_tutucu": "YER_TUTUCU_YOK"
+  },
+  "sinir": "Bu makbuz tanimli dort ozelligi baglar: alintinin kaynakta gecmesi, sayinin kaynaktaki dayanagi, kimligin bicimi ve uretec izi."
+ },
+ "sha256": "76c6e41e4d1bb05e2b2a081eecfe9eab625574be058b45a5aa2060d1b0d6285c",
+ "girdi_metin": {
+  "cevap": "The letter says \"revenue grew sharply in the last quarter\" and the plant employed 4217 people.",
+  "kaynak": "The board noted in its letter that revenue",
+  "denklem": ""
+ }
+}

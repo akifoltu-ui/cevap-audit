@@ -1,4 +1,4 @@
-Cevap Denetcisi / Answer Auditor -- command line and offline REST API, version 1.0
+Cevap Denetcisi / Answer Auditor -- command line and offline REST API, version 1.1
 Copyright (c) 2026 Mehmet Akif Oltulu
 
 Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
@@ -9,4 +9,4 @@ Required Notice: Copyright (c) 2026 Mehmet Akif Oltulu (https://www.mehmetakifol
 Noncommercial use is free. Commercial use: a licence from the author, bought at
 https://github.com/sponsors/akifoltu-ui (terms in COMMERCIAL-LICENSE.md).
 Mehmet Akif Oltulu (ORCID 0009-0003-0928-0854)
-Method note and reference package: doi:10.5281/zenodo.25607911
+Method note and reference package (all versions): doi:10.5281/zenodo.25607910; Table 11 of version 2 holds the file hashes

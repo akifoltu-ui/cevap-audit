@@ -1,36 +1,43 @@
-# Cevap Denetçisi / Answer Auditor — command line and offline REST API (v1.0)
+# Cevap Denetçisi / Answer Auditor — command line and offline REST API (v1.1)
 
 Checks an AI answer against its source with exact rational arithmetic and seals every verdict in a
 receipt (canonical JSON, SHA-256). A separately written checker rebuilds every verdict from the texts
 inside the receipt. No model calls, no network at run time: texts stay on your machine.
 
-Method note and reference package: doi:10.5281/zenodo.25607911.
+Method note and reference package: version 2 holds the file hashes below in its Table 11
+(all versions: doi:10.5281/zenodo.25607910).
 Live page: https://www.mehmetakifoltulu.com/cevap/
 
 ## What green means
 
-A quotation is green when the normalised quotation occurs in the normalised source. A number is green
-when the source holds a number of the same value and unit with the stem of the answer's context word
-within 60 code points of it. Partial support is yellow with a chance bound; red means the source gives
-no support. Sentence-level meaning is read by opening the position recorded in the receipt.
+A quotation in double quotation marks is green when the normalised quotation occurs in the normalised
+source. A number written in digits is green when the source holds a number of the same value and unit
+and the stem of a word beside it in the answer occurs within 60 code points of it there; the word after
+the number is tried first, then the word before; for whole numbers from 0 to 10 only the word after is
+used (the word before when there is no word after), within 30 code points. Partial support is yellow with a chance bound; red means the source
+gives no support. Text in single quotation marks and numbers written in words are listed in the receipt
+as unchecked items. Sentence-level meaning is read by opening the position recorded in the receipt.
 
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| motor_hal_v1_6_1.js (engine) | dc47e6f42a0ca25912d61e0dbbea651518c911742519865b6f9afe0a49d9c143 |
-| denetci_hal_v1_2.js (checker) | 19214ec495da18ddf974b5a09ba5fed63995bcabd495572bc396816a5e316765 |
+| motor_hal_v1_7.js (engine) | 21f2aa02bc3d2d3554471bac386d26fde4031c2f0a7174ed0ae5933ae8cddc95 |
+| denetci_hal_v1_3.js (checker) | 11b046335e9dfea16de0635f5b6972111b0d3cc52f1f306779b7fbc1d1ef267e |
+| denetci_hal_v1_2.js (checker for receipts of engine 1.6.1) | 19214ec495da18ddf974b5a09ba5fed63995bcabd495572bc396816a5e316765 |
 | veri_hal_v1.js (generator targets) | 25a9f69193125bdaf961a2317b90b89970c7abaae0b8055bc19613e10548cd34 |
 
-These are the values of Table 11 of the method note. `cevap_audit_v1_0.js` refuses to start if any file differs.
+These are the values of Table 11 of version 2 of the method note. `cevap_audit_v1_1.js` refuses to
+start if any file differs. Receipts of engine 1.6.1 (version 1.0 of this package) are verified with
+checker 1.2. `cevap_audit_v1_0.js` and `motor_hal_v1_6_1.js` are version 1.0, kept for the record.
 
 ## Command line (Node.js 18 or later, no installation)
 
 ```
-node cevap_audit_v1_0.js selftest
-node cevap_audit_v1_0.js audit --answer ornek/cevap.txt --source ornek/kaynak_1.txt --source ornek/kaynak_2.txt --out makbuz.json
-node cevap_audit_v1_0.js verify --receipt makbuz.json
-node cevap_audit_v1_0.js serve --port 8787
+node cevap_audit_v1_1.js selftest
+node cevap_audit_v1_1.js audit --answer ornek/cevap.txt --source ornek/kaynak_1.txt --source ornek/kaynak_2.txt --out makbuz.json
+node cevap_audit_v1_1.js verify --receipt makbuz.json
+node cevap_audit_v1_1.js serve --port 8787
 ```
 
 Options of `audit`: `--format en` (1,234.5, default) or `--format tr` (1.234,5), `--date YYYY-MM-DD`
@@ -44,31 +51,34 @@ POST /audit   {"answer": "...", "sources": ["chunk 1", "chunk 2"], "format": "en
 POST /verify  {"receipt": { ...the receipt returned by /audit... }}
 ```
 
-`/audit` accepts either `source` (one text) or `sources` (a list of retrieved chunks). Chunks are joined
-with a separator of 64 copies of U+A66E between line breaks: longer than the 60-point context window
-and kept by case folding, so neither a quotation nor a context word is matched across two chunks.
-Inputs that contain U+A66E are refused.
+`/audit` accepts either `source` (one text) or `sources` (a list of retrieved chunks), and returns the
+receipt, the counts and `unchecked_items`. Chunks are joined with a separator of 64 copies of U+A66E
+between line breaks: longer than the 60-point context window and kept by case folding, so neither a
+quotation nor a context word is matched across two chunks. Inputs that contain U+A66E are refused.
 
 ## Docker
 
 ```
-docker build -t cevap-audit:1.0 .
-docker run --rm -p 8787:8787 cevap-audit:1.0
+docker build -t cevap-audit:1.1 .
+docker run --rm -p 8787:8787 cevap-audit:1.1
 ```
 
 The image runs the self-test while it is built.
 
 ## Measured (24 December 2026)
 
-- Self-test: 14 of 14 checks passed, including five negative controls (one changed byte in the engine;
-  a changed number without resealing; a changed verdict with resealing; a quotation and a context word
-  across two chunks).
+- Self-test: 18 of 18 checks passed, including 5 negative controls (one changed byte in the engine;
+  a changed number without resealing; a changed verdict with resealing; apostrophes of possession
+  that must stay off the list of unchecked items; a changed verdict in a resealed receipt of engine
+  1.6.1). With one changed byte in the engine file the program stops before any audit.
 - The 2700 answers of the RAGTruth test split, one source each: 2700 of 2700 receipts are byte for byte
-  those of the record of the method note, and the checker accepted 2700 of 2700.
-- The same answers with each source cut at line breaks or sentence ends into chunks (2100 answers with
-  at least two chunks): the checker accepted 2100 of 2100; of 4944 items, 60 changed, all 60 from
-  green to yellow (context word in another chunk); 0 became greener, 0 became red.
-- Time per audit in the build environment (one core): median 0.5 ms, 95th percentile 1.4 ms.
+  those of the record of version 2 of the method note, and the checker accepted 2700 of 2700.
+- The same answers with each source cut at line breaks and sentence ends into chunks (2700 answers
+  with at least two chunks): the checker accepted 2700 of 2700; of 6260 items, 129 moved to a lower class
+  and 0 to a higher one: 114 numbers from green to yellow (context word in another chunk), 13 quotations
+  that run across a cut, and 2 numbers that a cut placed at the start of a line, where "7)" reads as a
+  list marker.
+- Time per audit in the build environment (one core): median 0.6 ms, 95th percentile 1.4 ms.
 
 ## Licence
 
@@ -86,7 +96,7 @@ enough); COMMERCIAL-LICENSE.md says how they are fixed or refunded.
 
 | Tier | Price | Rights |
 |---|---|---|
-| Pro Commercial | USD 79, one-time | one company, up to 5 users, perpetual for engine 1.6.x |
+| Pro Commercial | USD 79, one-time | one company, up to 5 users, perpetual for the engine version current at payment (now 1.7.x) |
 | Company / OEM | USD 199 per month | any number of users and servers, embedding in your products, new releases while active |
 | Enterprise / OEM | USD 2,400, one-time | the Company / OEM rights for 12 months |
 
@@ -96,6 +106,10 @@ enough); COMMERCIAL-LICENSE.md says how they are fixed or refunded.
 
 Yapay zekâ cevabını kaynağına karşı tam kesirli aritmetikle denetler ve her hükmü makbuza mühürler;
 ayrı yazılmış denetçi her hükmü makbuzdaki metinlerden yeniden kurar. Model çağrısı ve ağ yok.
+Sürüm 1.1 motor 1.7 ile çalışır: rakamla yazılmış bir sayı, cevapta yanındaki sözcüklerden biri
+(önce sonraki, sonra önceki) kaynakta da o değerin 60 kod noktası yakınında geçerse yeşildir; 0 ile
+10 arasındaki tam sayılarda yalnız sonraki sözcük (o yoksa önceki) 30 kod noktası içinde denenir. Tek tırnak içindeki metinler ve yazıyla yazılmış sayılar
+makbuzda denetlenmeyen öğe olarak listelenir. Motor 1.6.1 makbuzları denetçi 1.2 ile denetlenir.
 Komutlar ve API yukarıda. Ticari lisans GitHub Sponsors'tan anında alınır; makbuz lisansın kendisidir.
 Şirketler satın almadan önce paketi kendi sistemlerinde ve kendi verisiyle 7 gün ücretsiz
 deneyebilir (bir kez, kayıt yok; koşullar COMMERCIAL-LICENSE.md'de).

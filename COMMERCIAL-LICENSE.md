@@ -24,7 +24,8 @@ or key is needed.
 
 1. **Pro Commercial — USD 79, one-time.** Commercial use by one company or one self-employed person,
    for up to 5 named users, in internal work and in work done for clients. Perpetual for the releases
-   with engine 1.6.x.
+   of the engine version current on the payment date and their patch releases (engine 1.7.x from
+   24 December 2026).
 2. **Company / OEM — USD 199 per month.** Commercial use by one company with any number of users and
    servers, including embedding in the company's own products and services, for as long as the monthly
    sponsorship is active. Includes new releases published while it is active.
@@ -47,11 +48,14 @@ under tiers 2 and 3. All intellectual property rights remain with the licensor.
 ## What the software certifies
 
 A normalised quotation occurs in the normalised source; the source holds a number of the same value
-and unit with the stem of the answer's context word within 60 code points of it; identifiers have a
+and unit, and the stem of a word beside it in the answer occurs within 60 code points of it there (the
+word after the number is tried first, then the word before; for whole numbers from 0 to 10 only the
+word after, or the word before when there is none, within 30 code points); identifiers have a
 valid form; traces of common random-number generators; linear entailment of a claimed value. The
 certification covers exactly these forms: quotations in double quotation marks (" ", “ ”, „ “, « »),
-numbers written in digits, and DOI, arXiv, ISBN and URL identifiers. It does not certify the meaning
-of sentences.
+numbers written in digits, and DOI, arXiv, ISBN and URL identifiers. Text in single quotation marks
+and numbers written in words are listed in the receipt as unchecked items. It does not certify the
+meaning of sentences.
 
 ## Defects and remedy
 
@@ -79,4 +83,5 @@ The licence ends when its terms are breached; for tier 2, when the monthly spons
 tier 3, 12 months after the payment. Tier 1 does not end for the releases it covers.
 The free evaluation ends after its 7th day.
 
-Method note and reference package: doi:10.5281/zenodo.25607911
+Method note and reference package (all versions): doi:10.5281/zenodo.25607910; Table 11 of version 2
+holds the file hashes of this release.
